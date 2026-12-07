@@ -26,27 +26,35 @@ import Crypto
 #endif
 
 public extension String {
-    /// Encrypts the string using [**SHA-256** encryption](https://w.wiki/KgC)
+    /// Hashes the **String** using [**SHA-256**](https://w.wiki/KgC)
+    ///
+    /// A hash is one-way: the original **String** cannot be recovered from it.
+    ///
+    /// - Returns: The digest as lowercase hexadecimal text
     func sha256() -> String {
         SHA256.hash(data: Data(utf8))
             .description
             .replacingOccurrences(of: "SHA256 digest: ", with: "")
     }
 
-    /// Encrypts the **String** using [**HMAC SHA-256 encrypting**](https://w.wiki/8Bbj)
+    /// Signs the **String** using [**HMAC SHA-256**](https://w.wiki/8Bbj)
     ///
-    /// - Parameter key: A secret key used to encrypt the **String**
-    /// - Returns: The **String** encoding for HMAC binary data
+    /// An HMAC authenticates the **String**; it does not encrypt or hide it.
+    ///
+    /// - Parameter key: The secret key that the signature is computed with
+    /// - Returns: The signature as lowercase hexadecimal text
     func hmacSha256(key: String) -> String {
         hmacSha256Data(key: key)
             .map { String(format: "%02hhx", $0) }
             .joined()
     }
 
-    /// Encrypts the **String** using [**HMAC SHA-256 encrypting**](https://w.wiki/8Bbj)
+    /// Signs the **String** using [**HMAC SHA-256**](https://w.wiki/8Bbj)
     ///
-    /// - Parameter key: A secret key used to encrypt the **String**
-    /// - Returns: The binary encryption of the input **String**
+    /// An HMAC authenticates the **String**; it does not encrypt or hide it.
+    ///
+    /// - Parameter key: The secret key that the signature is computed with
+    /// - Returns: The signature as binary data
     func hmacSha256Data(key: String) -> Data {
         Data(HMAC<SHA256>.authenticationCode(
             for: Data(utf8),
