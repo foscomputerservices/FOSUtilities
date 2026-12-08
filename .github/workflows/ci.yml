@@ -566,7 +566,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/matrix"
           cat > "$RUNNER_TEMP/app.json" <<CONFIG
           { "projectName": "${{ matrix.app }}", "shape": "${{ matrix.shape }}",
-            "platforms": { "macOS": "14.0", "iOS": "17.0" },
+            "platforms": { "macOS": "26.0", "iOS": "26.0" },
             "bundleIdRoot": "${{ matrix.bundle_id_root }}", "teamId": "ABCDE12345" }
           CONFIG
           "$BIN" new --config "$RUNNER_TEMP/app.json" --output "$RUNNER_TEMP/matrix/${{ matrix.app }}" \
