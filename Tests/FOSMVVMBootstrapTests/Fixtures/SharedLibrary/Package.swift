@@ -5,8 +5,8 @@ import PackageDescription
 let package = Package(
     name: "PalettePress",
     platforms: [
-        .iOS("17.0"),
-        .macOS("14.0")
+        .iOS("26.0"),
+        .macOS("26.0")
     ],
     products: [
         .library(

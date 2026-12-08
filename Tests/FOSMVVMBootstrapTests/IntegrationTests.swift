@@ -60,7 +60,7 @@ extension Tag {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0", .iOS: "17.0"]
+            platforms: [.macOS: "26.0", .iOS: "26.0"]
         )
         try Emitter.emit(config: config, into: out, fosUtilities: Self.fosUtilities)
         try Verifier.verify(projectDir: out, steps: Verifier.steps(for: .sharedLibrary))
@@ -79,7 +79,7 @@ extension Tag {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
@@ -106,7 +106,7 @@ extension Tag {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )

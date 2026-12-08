@@ -1,4 +1,4 @@
-// swift-tools-version: 6.1
+// swift-tools-version: 6.3
 
 import CompilerPluginSupport
 import PackageDescription
@@ -6,12 +6,12 @@ import PackageDescription
 let package = Package(
     name: "FOSUtilities",
     platforms: [
-        .iOS(.v17),
-        .macOS(.v14),
-        .macCatalyst(.v17),
-        .tvOS(.v17),
-        .watchOS(.v10),
-        .visionOS(.v1)
+        .iOS(.v26),
+        .macOS(.v26),
+        .macCatalyst(.v26),
+        .tvOS(.v26),
+        .watchOS(.v26),
+        .visionOS(.v26)
         // .windows(),
         // .linux(),
         // .wasm()
@@ -93,7 +93,7 @@ let package = Package(
         var result: [Package.Dependency] = [
             // 🍎 frameworks
             .package(url: "https://github.com/apple/swift-docc-plugin", .upToNextMajor(from: "1.4.3")),
-            .package(url: "https://github.com/apple/swift-crypto.git", .upToNextMajor(from: "4.1.0")),
+            .package(url: "https://github.com/apple/swift-crypto.git", .upToNextMajor(from: "5.1.2")),
             .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "604.0.0"),
             .package(url: "https://github.com/apple/swift-certificates.git", .upToNextMajor(from: "1.0.0")),
             .package(url: "https://github.com/apple/swift-asn1.git", .upToNextMajor(from: "1.0.0")),
@@ -119,7 +119,7 @@ let package = Package(
         result.append(.package(url: "https://github.com/vapor/leaf-kit.git", .upToNextMajor(from: "1.11.0")))
         // Compiled only when a consumer enables the APNs trait. With the trait off,
         // current SwiftPM also skips fetching it; older toolchains may still fetch it.
-        result.append(.package(url: "https://github.com/swift-server-community/APNSwift.git", .upToNextMajor(from: "7.0.1")))
+        result.append(.package(url: "https://github.com/swift-server-community/APNSwift.git", .upToNextMajor(from: "8.0.0")))
         #endif
 
         #if os(macOS)

@@ -24,20 +24,20 @@ struct BootstrapConfigTests {
         {
           "projectName": "PalettePress",
           "shape": "sharedLibrary",
-          "platforms": { "macOS": "14.0", "iOS": "17.0" }
+          "platforms": { "macOS": "26.0", "iOS": "26.0" }
         }
         """
         let config = try JSONDecoder().decode(BootstrapConfig.self, from: Data(json.utf8))
         #expect(config.projectName == "PalettePress")
         #expect(config.shape == .sharedLibrary)
-        #expect(config.platforms[.macOS] == "14.0")
+        #expect(config.platforms[.macOS] == "26.0")
     }
 
     @Test func rejectsInvalidProjectName() throws {
         let config = BootstrapConfig(
             projectName: "Palette Press!",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         #expect(throws: BootstrapConfigError.invalidProjectName("Palette Press!")) {
             try config.validate()
@@ -48,7 +48,7 @@ struct BootstrapConfigTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         try config.validate()
     }
@@ -57,7 +57,7 @@ struct BootstrapConfigTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         #expect(throws: BootstrapConfigError.missingBundleIdRoot) {
             try config.validate()
@@ -68,7 +68,7 @@ struct BootstrapConfigTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
@@ -79,7 +79,7 @@ struct BootstrapConfigTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "abc"
         )
@@ -92,7 +92,7 @@ struct BootstrapConfigTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,
-            platforms: [.watchOS: "10.0"],
+            platforms: [.watchOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
@@ -105,7 +105,7 @@ struct BootstrapConfigTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrading
+
+- **Every platform floor is now OS 26:** iOS, macOS, Mac Catalyst, tvOS, watchOS and visionOS 26.0. A project with a lower deployment target stops building against the package; raise its targets to 26.0.
+- **`fosmvvm-bootstrap` and `fosmvvm-doctor` hold projects to the same floors.** The scaffolder refuses a platform version below 26.0, and the doctor reports a project or manifest that declares one.
+- **Xcode 26.6 or newer is required** (was 26.3), and Swift 6.3 or newer. The package's tools version is now 6.3 (was 6.1).
+- **swift-crypto is now required from 5.1.2** (was 4.1.0, below 5). A package that also pins swift-crypto below 5 no longer resolves with this one.
+- **The `APNs` trait now builds against APNSwift 8** (was 7). A package that also depends on APNSwift 7 no longer resolves with the trait on.
+
+### Changed
+
+- **Dependency ranges:** swift-crypto `5.1.2 ..< 6.0.0` and APNSwift `8.0.0 ..< 9.0.0`. No public API of this package changes.
+
 ## [0.22.0] - 2026-11-20
 
 ### Upgrading

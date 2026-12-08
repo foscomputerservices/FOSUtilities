@@ -50,20 +50,6 @@ Work items acknowledged and deliberately not done yet. Each entry names the evid
 
 **What reopens it:** a visionOS consumer; or the certification register above, which would make the hole explicit rather than a README aside.
 
-## The generated overloads have never been swept at the declared SDK floor
-
-**Recorded:** 2026-09-21, when the floor was declared.
-
-**What it is:** the README now promises Xcode 26.3. The checked-in overload tree is stamped 26.5 — swept above the floor, on whichever machine last ran the generator. The staleness gate warns about exactly this, and the warning is honest: the floor is *believed*-compatible, not verified. The evidence for believing it is that the tree's highest availability floor is iOS 26.0 / macOS 15.0 and its attribute vocabulary is entirely pre-26 (`@ViewBuilder`, `@escaping`, `@Sendable`, `@TableRowBuilder`), so nothing in it should need 26.5.
-
-**Why it matters:** a regeneration above the floor is how an unbuildable tree reaches a consumer. Measured once already: a sweep against SDK 27 emitted `@ContentBuilder`, absent below 27, onto an API years old, and it failed to compile on CI's own toolchain.
-
-**Why it was deferred:** regenerating at the floor needs an Xcode 26.3 installation, which the machine that raised this does not have.
-
-**Since measured (2026-09-23):** the gap is wider than the two numbers suggest, because they are not the same kind of number. **Xcode 26.3 ships the 26.2 SDKs** — `macosx26.2`, `iphoneos26.2` and the rest — so the floor's SDK is 26.2 against a tree stamped 26.5, not 26.3 against 26.5. The `floor_build` CI leg now compiles the sources at that toolchain on every run, which converts "believed-compatible" into an observation for the source; regenerating the tree there is still the open half.
-
-**What reopens it:** anyone with 26.3 regenerating, then lowering `verifiedSweepCeiling` in `scripts/localizable-overload-sweep.swift` to match — at which point the gate's floor warning goes quiet on its own; or a consumer on the floor reporting a compile failure in `Sources/FOSMVVM/SwiftUI Support/Generated/`.
-
 ## A vertical toolbar occludes content the aimable band cannot see
 
 **Recorded:** 2026-09-22, when the cover-screen round shipped. Replaces the entry that deferred four iPhone Duo failures; those are fixed and their causes are in the CHANGELOG.

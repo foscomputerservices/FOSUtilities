@@ -20,7 +20,7 @@ import Testing
 
 struct FOSPlatformFloorTests {
     @Test func atFloorPasses() throws {
-        try FOSPlatformFloor.validate(platforms: [.macOS: "14.0", .iOS: "17.0"])
+        try FOSPlatformFloor.validate(platforms: [.macOS: "26.0", .iOS: "26.0"])
     }
 
     @Test func aboveFloorPasses() throws {
@@ -28,8 +28,8 @@ struct FOSPlatformFloorTests {
     }
 
     @Test func belowFloorThrows() {
-        #expect(throws: BootstrapConfigError.belowFOSFloor(platform: .macOS, asked: "13.0", floor: "14.0")) {
-            try FOSPlatformFloor.validate(platforms: [.macOS: "13.0"])
+        #expect(throws: BootstrapConfigError.belowFOSFloor(platform: .macOS, asked: "25.0", floor: "26.0")) {
+            try FOSPlatformFloor.validate(platforms: [.macOS: "25.0"])
         }
     }
 
@@ -37,7 +37,7 @@ struct FOSPlatformFloorTests {
         // "10.4" < "10.15" numerically even though it sorts *after* lexically —
         // this is the case a lexical-compare regression would get wrong.
         #expect(FOSPlatformFloor.compareVersions("10.4", "10.15") == .orderedAscending)
-        // A missing component defaults to 0, so "14" and "14.0" are equal.
-        #expect(FOSPlatformFloor.compareVersions("14", "14.0") == .orderedSame)
+        // A missing component defaults to 0, so "26" and "26.0" are equal.
+        #expect(FOSPlatformFloor.compareVersions("26", "26.0") == .orderedSame)
     }
 }

@@ -39,7 +39,7 @@ extension ProjectRule {
                     Finding(
                         severity: .warning,
                         summary: "Package.swift declares platforms in a form this check could not read.",
-                        remedy: "Confirm by hand that every platform is at or above the FOSUtilities floor (\(floorsDescription)). String literals — .macOS(\"14.0\") — and version constants — .macOS(.v14), .iOS(.v17_4) — are both read; a version built from a variable or expression is not."
+                        remedy: "Confirm by hand that every platform is at or above the FOSUtilities floor (\(floorsDescription)). String literals — .macOS(\"26.0\") — and version constants — .macOS(.v26), .iOS(.v26_4) — are both read; a version built from a variable or expression is not."
                     )
                 )
             case .declared(let declared):
