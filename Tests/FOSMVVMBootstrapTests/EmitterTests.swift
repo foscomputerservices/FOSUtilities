@@ -316,7 +316,7 @@ struct EmitterTests {
         }
     }
 
-    @Test func refusesShapeWithoutTemplates() throws {
+    @Test func refusesShapeWithoutTemplates() {
         let out = FileManager.default.temporaryDirectory
             .appendingPathComponent("emit-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: out) }

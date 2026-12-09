@@ -154,7 +154,7 @@ struct BehavioralRegistrationTests {
     /// negative space: DocC 4.7 says the call "Throws: if the model's namespace is already
     /// registered" — registering one type twice is a configuration mistake, not a second wiring.
     @Test("Registering the same type twice throws")
-    func registeringTheSameTypeTwiceThrows() async throws {
+    func registeringTheSameTypeTwiceThrows() async {
         await #expect(throws: (any Error).self) {
             try await withFluentTestApp { app in
                 try app.register(BehavioralOrphan.self, migration: CreateBehavioralOrphan())

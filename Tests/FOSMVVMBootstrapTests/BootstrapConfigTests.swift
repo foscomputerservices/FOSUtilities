@@ -33,7 +33,7 @@ struct BootstrapConfigTests {
         #expect(config.platforms[.macOS] == "26.0")
     }
 
-    @Test func rejectsInvalidProjectName() throws {
+    @Test func rejectsInvalidProjectName() {
         let config = BootstrapConfig(
             projectName: "Palette Press!",
             shape: .sharedLibrary,
@@ -53,7 +53,7 @@ struct BootstrapConfigTests {
         try config.validate()
     }
 
-    @Test func localOnlyRequiresBundleIdRootAndTeam() throws {
+    @Test func localOnlyRequiresBundleIdRootAndTeam() {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
@@ -75,7 +75,7 @@ struct BootstrapConfigTests {
         try config.validate()
     }
 
-    @Test func rejectsMalformedTeamId() throws {
+    @Test func rejectsMalformedTeamId() {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
@@ -88,7 +88,7 @@ struct BootstrapConfigTests {
         }
     }
 
-    @Test func appShapesRequireAtLeastOneAppDestination() throws {
+    @Test func appShapesRequireAtLeastOneAppDestination() {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,

@@ -89,7 +89,7 @@ struct ServerRequestControllerTests {
 
     /// One URL carries one handler per method: a controller registering BOTH `.archive` and
     /// `.destroy` (both HTTP DELETE) fails fast at boot.
-    @Test func deletePlusDestroyFailsFastAtBoot() async throws {
+    @Test func deletePlusDestroyFailsFastAtBoot() async {
         await #expect(throws: ServerRequestControllerError.self) {
             try await withFluentTestApp { app in
                 let controller = EchoController<EchoArchiveRequest>(actions: [

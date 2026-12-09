@@ -56,7 +56,7 @@ struct EmitterSourceTests {
         #expect(!projectYAML.contains("FOSUtilities.git"))
     }
 
-    @Test func localCheckoutWithoutAManifestIsRefused() throws {
+    @Test func localCheckoutWithoutAManifestIsRefused() {
         let checkout = FileManager.default.temporaryDirectory
             .appendingPathComponent("checkout-\(UUID().uuidString)")
         let out = FileManager.default.temporaryDirectory

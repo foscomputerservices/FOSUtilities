@@ -46,7 +46,7 @@ struct JSONEncoderTests: LocalizableTestCase {
 
     // MARK: Error Tests
 
-    @Test func localizeStringLocaleMissing() throws {
+    @Test func localizeStringLocaleMissing() {
         let string = LocalizableString.localized(.value(key: "missing"))
 
         #expect(throws: LocalizerError.self) {
@@ -54,7 +54,7 @@ struct JSONEncoderTests: LocalizableTestCase {
         }
     }
 
-    @Test func localizeArrayLocaleMissing() throws {
+    @Test func localizeArrayLocaleMissing() {
         let array = LocalizableArray<LocalizableString>.localized(.value(key: "missing"))
 
         #expect(throws: LocalizerError.self) {
