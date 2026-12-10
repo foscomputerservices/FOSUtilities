@@ -368,11 +368,15 @@ Reach for this when: counting how many times a substring appears in a string.
 ```
 
 ### Random and unique string generation — `random()` / `unique()`
-Reach for this when: generating throwaway or unique string values — test data,
-temporary keys, disambiguating names. `unique(compact: true)` is shorter but only
-locally unique.
+Reach for this when: generating a secret (session token, API key, reset code) or
+a throwaway or unique string value — test data, temporary keys, disambiguating
+names. `random` draws from the system's cryptographically secure generator, so
+its result is fit for secrets; make it long enough (22 default letters give about
+131 bits). `unique(compact: true)` is shorter but only locally unique. `unique()`
+is for uniqueness, not secrecy.
 
 ```swift
+String.random(length: 32) // a secret, e.g. a session token
 String.random(length: 8) // e.g. "x7Rq2LmA"
 String.unique() // globally unique
 String.unique(compact: true) // shorter, locally unique

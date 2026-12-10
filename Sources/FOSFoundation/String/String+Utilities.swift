@@ -32,20 +32,36 @@ public extension String {
 
     private static let defaultRandomLetters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
-    /// Generates a string with random number of characters
+    /// Generates a random string of the given length
     ///
     /// ## Example
     ///
     /// ```swift
-    /// print(String.random(length: 5)) // Prints: <random 5 chars>
+    /// let sessionToken = String.random(length: 32)
+    /// let pin = String.random(length: 6, letters: "0123456789")
     /// ```
+    ///
+    /// The result is fit to use as a secret: a session token, an API key, a
+    /// password-reset code, or any other value that an attacker must not be
+    /// able to guess. Each character is chosen independently, and with equal
+    /// chance, from `letters` by the system's cryptographically secure random
+    /// number generator. This holds on every platform the package supports.
+    ///
+    /// > Important: A secret is only as strong as it is long. Each of the
+    /// > default 62 letters carries just under 6 bits, so 22 characters give
+    /// > about 131 bits. A short result, or one from a small set of letters
+    /// > such as a 6-digit PIN (about 20 bits), is guessable unless the number
+    /// > of attempts is limited.
     ///
     /// - Parameters:
     ///   - length: Number of characters to return
-    ///   - letters: A set of characters to derive the result characters from (default: [a-z,A-Z,0-9])
+    ///   - letters: The characters to choose from, which must not be empty; a character
+    ///     that appears more than once is chosen more often (default: [a-z,A-Z,0-9])
     static func random(length: Int, letters: String? = nil) -> String {
         let letters = letters ?? Self.defaultRandomLetters
-        return String((0..<length).map { _ in letters.randomElement()! })
+        // Named, not defaulted: the DocC promises this generator.
+        var generator = SystemRandomNumberGenerator()
+        return String((0..<length).map { _ in letters.randomElement(using: &generator)! })
     }
 
     /// Returns a unique string

@@ -31,6 +31,27 @@ struct StringUtilitiesTests {
 
     @Test func randomString() {
         #expect(String.random(length: 5).lengthOfBytes(using: .utf8) == 5)
+        #expect(String.random(length: 0).isEmpty)
+    }
+
+    @Test func randomStringDrawsOnlyFromTheDefaultLetters() {
+        let defaultLetters = Set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+        #expect(Set(String.random(length: 10000)).isSubset(of: defaultLetters))
+    }
+
+    @Test func randomStringDrawsOnlyFromTheGivenLetters() {
+        let pin = String.random(length: 1000, letters: "0123456789")
+        #expect(pin.count == 1000)
+        #expect(Set(pin).isSubset(of: Set("0123456789")))
+    }
+
+    @Test func randomStringReachesEveryLetter() {
+        // 10,000 draws from 62 letters miss any one letter with a chance below 1e-68.
+        #expect(Set(String.random(length: 10000)).count == 62)
+    }
+
+    @Test func randomStringsDiffer() {
+        #expect(String.random(length: 32) != String.random(length: 32))
     }
 
     @Test func unique() {

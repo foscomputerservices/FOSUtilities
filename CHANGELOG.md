@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Dependency ranges:** swift-crypto `5.1.2 ..< 6.0.0` and APNSwift `8.0.0 ..< 9.0.0`. No public API of this package changes.
+- **`String.random(length:letters:)` is now documented as fit for secrets.** Its DocC states that each character is chosen by the system's cryptographically secure random number generator, and how long a secret needs to be. Its behaviour is unchanged.
 
 ## [0.22.0] - 2026-11-20
 
