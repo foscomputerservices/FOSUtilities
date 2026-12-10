@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-10
+
 ### Upgrading
 
 - **Every platform floor is now OS 26:** iOS, macOS, Mac Catalyst, tvOS, watchOS and visionOS 26.0. A project with a lower deployment target stops building against the package; raise its targets to 26.0.
