@@ -1,5 +1,5 @@
 ---
-status: open
+status: closed
 last_updated: 2026-12-10
 origin: fosline session's question on a Linux service (2026-12-08); David ruled choice a on 2026-12-10
 ---
@@ -37,3 +37,4 @@ Done means: the DocC states the promise, the implementation names the generator 
 - 2026-12-10: Opened on David's ruling (choice a).
 - 2026-12-10: Built on local branch `docs/string-random-secret-contract`, from `main` at `0c6eda5`. The DocC states the promise and the note on length; the implementation names `SystemRandomNumberGenerator`; four tests added to `StringUtilitiesTests`; the catalog entry, CHANGELOG `Unreleased` and plugin version (2.83.0) follow. Verified on macOS 27.2: SwiftFormat and SwiftLint clean on the two Swift files; the 22 `StringUtilitiesTests` pass. Not run: the full suite, any Linux build. Not pushed.
 - 2026-12-10: David ruled that the DocC wording stands. Rebased onto `main` at `8e80c9c` after PR #180 merged; the CHANGELOG line now sits under that release's `Changed` heading.
+- 2026-12-10: PR #181 merged. CI run 48592482973 passed on every leg; no leg failed, and the legs GitHub cancelled for want of a macOS runner passed when restarted. Closed.
