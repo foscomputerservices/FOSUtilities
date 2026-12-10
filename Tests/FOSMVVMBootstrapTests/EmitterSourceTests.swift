@@ -29,7 +29,7 @@ struct EmitterSourceTests {
         BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
@@ -56,7 +56,7 @@ struct EmitterSourceTests {
         #expect(!projectYAML.contains("FOSUtilities.git"))
     }
 
-    @Test func localCheckoutWithoutAManifestIsRefused() throws {
+    @Test func localCheckoutWithoutAManifestIsRefused() {
         let checkout = FileManager.default.temporaryDirectory
             .appendingPathComponent("checkout-\(UUID().uuidString)")
         let out = FileManager.default.temporaryDirectory

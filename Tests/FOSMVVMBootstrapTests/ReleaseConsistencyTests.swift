@@ -49,7 +49,7 @@ struct ReleaseConsistencyTests {
         ]
         for (platform, manifestName) in platformNames {
             let floor = try #require(FOSPlatformFloor.floors[platform], "floors table is missing \(manifestName)")
-            // Manifest form: .iOS(.v17) / .macOS(.v14) — major-only versions.
+            // Manifest form: .iOS(.v26) / .macOS(.v26) — major-only versions.
             let major = floor.split(separator: ".").first.map(String.init) ?? floor
             #expect(
                 manifest.contains(".\(manifestName)(.v\(major))"),

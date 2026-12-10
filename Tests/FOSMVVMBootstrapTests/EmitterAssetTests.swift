@@ -48,7 +48,7 @@ struct EmitterAssetTests {
 
     @Test("a macOS-only app gets the ten mac slots and nothing else")
     func macOnlySlots() throws {
-        let (root, _) = try emit(appConfig(shape: .localOnly, platforms: [.macOS: "14.0"]))
+        let (root, _) = try emit(appConfig(shape: .localOnly, platforms: [.macOS: "26.0"]))
         defer { try? FileManager.default.removeItem(at: root) }
 
         let slots = try iconSlots(in: root)
@@ -60,7 +60,7 @@ struct EmitterAssetTests {
     func iOSAndWatchSlots() throws {
         let (root, _) = try emit(appConfig(
             shape: .clientServer,
-            platforms: [.macOS: "14.0", .iOS: "17.0", .watchOS: "10.0"]
+            platforms: [.macOS: "26.0", .iOS: "26.0", .watchOS: "26.0"]
         ))
         defer { try? FileManager.default.removeItem(at: root) }
 
@@ -78,13 +78,13 @@ struct EmitterAssetTests {
 
         let (withVision, visionPaths) = try emit(appConfig(
             shape: .localOnly,
-            platforms: [.macOS: "14.0", .visionOS: "1.0"]
+            platforms: [.macOS: "26.0", .visionOS: "26.0"]
         ))
         defer { try? FileManager.default.removeItem(at: withVision) }
         #expect(visionPaths.contains(stack))
         #expect(visionPaths.filter { $0.contains("AppIcon.solidimagestack/") }.count == 7)
 
-        let (without, plainPaths) = try emit(appConfig(shape: .localOnly, platforms: [.macOS: "14.0"]))
+        let (without, plainPaths) = try emit(appConfig(shape: .localOnly, platforms: [.macOS: "26.0"]))
         defer { try? FileManager.default.removeItem(at: without) }
         #expect(!plainPaths.contains(stack))
     }
@@ -95,13 +95,13 @@ struct EmitterAssetTests {
 
         let (withTV, tvPaths) = try emit(appConfig(
             shape: .clientServer,
-            platforms: [.macOS: "14.0", .tvOS: "17.0"]
+            platforms: [.macOS: "26.0", .tvOS: "26.0"]
         ))
         defer { try? FileManager.default.removeItem(at: withTV) }
         #expect(tvPaths.contains(stack))
         #expect(tvPaths.filter { $0.contains("AppIcon.brandassets/") }.count == 17)
 
-        let (without, plainPaths) = try emit(appConfig(shape: .clientServer, platforms: [.macOS: "14.0"]))
+        let (without, plainPaths) = try emit(appConfig(shape: .clientServer, platforms: [.macOS: "26.0"]))
         defer { try? FileManager.default.removeItem(at: without) }
         #expect(!plainPaths.contains(stack))
     }
@@ -111,7 +111,7 @@ struct EmitterAssetTests {
         let (root, paths) = try emit(BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0", .visionOS: "1.0"]
+            platforms: [.macOS: "26.0", .visionOS: "26.0"]
         ))
         defer { try? FileManager.default.removeItem(at: root) }
         #expect(!paths.contains { $0.contains("xcassets") })
@@ -120,7 +120,7 @@ struct EmitterAssetTests {
     @Test("the accent colour and the catalog root ride with every app shape")
     func catalogRootAndAccent() throws {
         for shape in [ProjectShape.localOnly, .clientServer] {
-            let (root, paths) = try emit(appConfig(shape: shape, platforms: [.macOS: "14.0"]))
+            let (root, paths) = try emit(appConfig(shape: shape, platforms: [.macOS: "26.0"]))
             defer { try? FileManager.default.removeItem(at: root) }
             #expect(paths.contains("Sources/PalettePress/Assets.xcassets/Contents.json"), "\(shape)")
             #expect(paths.contains("Sources/PalettePress/Assets.xcassets/AccentColor.colorset/Contents.json"), "\(shape)")

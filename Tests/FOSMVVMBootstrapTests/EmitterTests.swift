@@ -33,7 +33,7 @@ struct EmitterTests {
         BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0", .iOS: "17.0"]
+            platforms: [.macOS: "26.0", .iOS: "26.0"]
         )
     }
 
@@ -142,7 +142,7 @@ struct EmitterTests {
         BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
@@ -211,7 +211,7 @@ struct EmitterTests {
         BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
@@ -316,7 +316,7 @@ struct EmitterTests {
         }
     }
 
-    @Test func refusesShapeWithoutTemplates() throws {
+    @Test func refusesShapeWithoutTemplates() {
         let out = FileManager.default.temporaryDirectory
             .appendingPathComponent("emit-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: out) }
@@ -324,7 +324,7 @@ struct EmitterTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .hybrid,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         #expect(throws: EmitterError.shapeNotImplemented("hybrid")) {
             _ = try Emitter.emit(config: config, into: out)

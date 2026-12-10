@@ -338,10 +338,10 @@ private extension AuditedProject {
         let body = String(tail[tail.index(after: open)..<close])
 
         // Two spellings, both common. The scaffolder emits string literals
-        // (`.macOS("14.0")`); hand-written manifests usually use the version
-        // constants (`.macOS(.v14)`, `.iOS(.v17_4)`) — FOSUtilities' own
-        // manifest does. Reading only the first would leave R10 silently
-        // unable to check the majority of the projects doctor exists for.
+        // (`.macOS("26.0")`); hand-written manifests usually use the version
+        // constants (`.macOS(.v26)`, `.iOS(.v26_4)`). Reading only the first
+        // would leave R10 silently unable to check the majority of the
+        // projects doctor exists for.
         var declared: [TargetPlatform: String] = [:]
         let pattern = #"\.([A-Za-z]+)\(\s*(?:"([0-9.]+)"|\.v([0-9]+(?:_[0-9]+)*))\s*\)"#
         guard let regex = try? NSRegularExpression(pattern: pattern) else { return .unreadable }
@@ -354,7 +354,7 @@ private extension AuditedProject {
             if let literal = Range(match.range(at: 2), in: body) {
                 declared[platform] = String(body[literal])
             } else if let constant = Range(match.range(at: 3), in: body) {
-                // `.v14` is 14.0; `.v17_4` is 17.4. The bare-major form gains
+                // `.v26` is 26.0; `.v26_4` is 26.4. The bare-major form gains
                 // its `.0` so findings read as versions ("macOS 12.0") rather
                 // than as the constant's spelling ("macOS 12").
                 let version = String(body[constant]).replacingOccurrences(of: "_", with: ".")

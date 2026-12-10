@@ -23,19 +23,19 @@ struct TokenSetTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0", .iOS: "17.0"]
+            platforms: [.macOS: "26.0", .iOS: "26.0"]
         )
         let tokens = try TokenSet.derive(from: config)
         #expect(tokens["PROJECT_NAME"] == "PalettePress")
         // platforms render deterministically (alphabetical by platform name)
-        #expect(tokens["PLATFORMS"] == ".iOS(\"17.0\"),\n        .macOS(\"14.0\")")
+        #expect(tokens["PLATFORMS"] == ".iOS(\"26.0\"),\n        .macOS(\"26.0\")")
     }
 
     @Test func defaultLicenseHeaderIsEmpty() throws {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         let tokens = try TokenSet.derive(from: config)
         #expect(tokens["LICENSE_HEADER"] == "")
@@ -45,14 +45,14 @@ struct TokenSetTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
         let tokens = try TokenSet.derive(from: config)
         #expect(tokens["BUNDLE_ID_ROOT"] == "com.example.palettepress")
         #expect(tokens["TEAM_ID"] == "ABCDE12345")
-        #expect(tokens["MACOS_DEPLOYMENT"] == "14.0")
+        #expect(tokens["MACOS_DEPLOYMENT"] == "26.0")
     }
 
     @Test func destinationsFollowThePlatformsMap() throws {
@@ -60,12 +60,12 @@ struct TokenSetTests {
         let macOnly = try TokenSet.derive(from: BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         ))
         #expect(macOnly["SUPPORTED_DESTINATIONS"] == "[macOS]")
-        #expect(macOnly["DEPLOYMENT_TARGETS"] == "\n    macOS: \"14.0\"")
+        #expect(macOnly["DEPLOYMENT_TARGETS"] == "\n    macOS: \"26.0\"")
         #expect(macOnly["DEVICE_FAMILY_OVERRIDE"] == "")
         #expect(macOnly["XR_COMPAT_OVERRIDE"] == "")
 
@@ -73,12 +73,12 @@ struct TokenSetTests {
         let withIOS = try TokenSet.derive(from: BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,
-            platforms: [.macOS: "14.0", .iOS: "17.0"],
+            platforms: [.macOS: "26.0", .iOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         ))
         #expect(withIOS["SUPPORTED_DESTINATIONS"] == "[macOS, iOS]")
-        #expect(withIOS["DEPLOYMENT_TARGETS"] == "\n    macOS: \"14.0\"\n    iOS: \"17.0\"")
+        #expect(withIOS["DEPLOYMENT_TARGETS"] == "\n    macOS: \"26.0\"\n    iOS: \"26.0\"")
         #expect(withIOS["DEVICE_FAMILY_OVERRIDE"] == "\n        TARGETED_DEVICE_FAMILY: \"1,2\"")
         #expect(withIOS["XR_COMPAT_OVERRIDE"] == "")
 
@@ -86,7 +86,7 @@ struct TokenSetTests {
         let kitchenSink = try TokenSet.derive(from: BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,
-            platforms: [.macOS: "14.0", .iOS: "17.0", .tvOS: "17.0", .visionOS: "1.0"],
+            platforms: [.macOS: "26.0", .iOS: "26.0", .tvOS: "26.0", .visionOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345",
             iosDevices: ["iPhone"]
@@ -99,7 +99,7 @@ struct TokenSetTests {
         let declined = try TokenSet.derive(from: BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.iOS: "17.0"],
+            platforms: [.iOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345",
             macDesignedForIPad: false,
@@ -114,7 +114,7 @@ struct TokenSetTests {
         let noMac = try TokenSet.derive(from: BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.iOS: "17.0"],
+            platforms: [.iOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         ))
@@ -126,7 +126,7 @@ struct TokenSetTests {
         let withWatch = try TokenSet.derive(from: BootstrapConfig(
             projectName: "PalettePress",
             shape: .localOnly,
-            platforms: [.macOS: "14.0", .iOS: "17.0", .watchOS: "10.0"],
+            platforms: [.macOS: "26.0", .iOS: "26.0", .watchOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         ))
@@ -134,28 +134,28 @@ struct TokenSetTests {
         #expect(withWatch["FRAMEWORK_DESTINATIONS"] == "[macOS, iOS, watchOS]")
         #expect(withWatch["WATCH_TARGET"]?.contains("PalettePressWatch:") == true)
         #expect(withWatch["WATCH_SCHEME"]?.contains("PalettePressWatch:") == true)
-        #expect(withWatch["DEPLOYMENT_TARGETS"]?.contains("watchOS: \"10.0\"") == true)
+        #expect(withWatch["DEPLOYMENT_TARGETS"]?.contains("watchOS: \"26.0\"") == true)
     }
 
     @Test func derivesClientServerTokens() throws {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .clientServer,
-            platforms: [.macOS: "14.0"],
+            platforms: [.macOS: "26.0"],
             bundleIdRoot: "com.example.palettepress",
             teamId: "ABCDE12345"
         )
         let tokens = try TokenSet.derive(from: config)
         #expect(tokens["BUNDLE_ID_ROOT"] == "com.example.palettepress")
         #expect(tokens["TEAM_ID"] == "ABCDE12345")
-        #expect(tokens["MACOS_DEPLOYMENT"] == "14.0")
+        #expect(tokens["MACOS_DEPLOYMENT"] == "26.0")
     }
 
     @Test func sharedLibraryTokensUnchanged() throws {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         let tokens = try TokenSet.derive(from: config)
         #expect(tokens["BUNDLE_ID_ROOT"] == nil)
@@ -166,7 +166,7 @@ struct TokenSetTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         let tokens = try TokenSet.derive(from: config)
         let pin = "from: \"\(FOSPlatformFloor.pinnedFOSVersion)\""
@@ -178,7 +178,7 @@ struct TokenSetTests {
         let config = BootstrapConfig(
             projectName: "PalettePress",
             shape: .sharedLibrary,
-            platforms: [.macOS: "14.0"]
+            platforms: [.macOS: "26.0"]
         )
         let checkout = URL(fileURLWithPath: "/work/FOSUtilities-topic")
         let tokens = try TokenSet.derive(from: config, fosUtilities: .localCheckout(checkout))

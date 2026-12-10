@@ -77,7 +77,7 @@ struct DoctorTests {
     @Test("R10 — a package-only floor breach is still caught without an Xcode project")
     func sharedLibraryBelowFloor() throws {
         let report = try Fixture.sharedLibrary(
-            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"14.0\")", with: ".macOS(\"12.0\")") },
+            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"26.0\")", with: ".macOS(\"12.0\")") },
             shape: .sharedLibrary
         )
         let finding = try #require(report.findings.first { $0.summary.contains("below the FOSUtilities floor") })
@@ -531,7 +531,7 @@ struct DoctorStructureRuleTests {
     @Test("R10 — a deployment target below the FOSUtilities floor is an error")
     func belowPlatformFloor() throws {
         let report = try Fixture.localOnly(
-            mutatingProject: { $0.replacingOccurrences(of: "MACOSX_DEPLOYMENT_TARGET = 14.0;", with: "MACOSX_DEPLOYMENT_TARGET = 12.0;") },
+            mutatingProject: { $0.replacingOccurrences(of: "MACOSX_DEPLOYMENT_TARGET = 26.0;", with: "MACOSX_DEPLOYMENT_TARGET = 12.0;") },
             shape: .localOnly
         )
         let finding = try #require(report.findings.first { $0.summary.contains("below the FOSUtilities floor") })
@@ -541,19 +541,19 @@ struct DoctorStructureRuleTests {
     @Test("R10 — the manifest and the xcodeproj disagreeing is an error")
     func manifestDisagreesWithProject() throws {
         let report = try Fixture.clientServer(
-            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"14.0\")", with: ".macOS(\"15.0\")") },
+            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"26.0\")", with: ".macOS(\"27.0\")") },
             shape: .clientServer
         )
-        #expect(report.findings.contains { $0.summary.contains("but Package.swift declares macOS 15.0") })
+        #expect(report.findings.contains { $0.summary.contains("but Package.swift declares macOS 27.0") })
     }
 
     @Test("R10 — version constants are read, not given up on")
     func manifestVersionConstants() throws {
-        // `.macOS(.v14)` is how hand-written manifests are usually spelled —
+        // `.macOS(.v26)` is how hand-written manifests are usually spelled —
         // FOSUtilities' own is. Reading only string literals would leave R10
         // silently unable to check most of the projects doctor exists for.
         let report = try Fixture.clientServer(
-            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"14.0\")", with: ".macOS(.v14)") },
+            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"26.0\")", with: ".macOS(.v26)") },
             shape: .clientServer
         )
         #expect(report.findings.isEmpty, "unexpected: \(report.text)")
@@ -561,19 +561,19 @@ struct DoctorStructureRuleTests {
 
     @Test("R10 — a point-release constant carries its minor version")
     func manifestPointReleaseConstant() throws {
-        // .v14_5 is 14.5, which disagrees with the xcodeproj's 14.0 — proving
+        // .v26_4 is 26.4, which disagrees with the xcodeproj's 26.0 — proving
         // the minor component survives rather than being rounded to .0.
         let report = try Fixture.clientServer(
-            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"14.0\")", with: ".macOS(.v14_5)") },
+            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"26.0\")", with: ".macOS(.v26_4)") },
             shape: .clientServer
         )
-        #expect(report.findings.contains { $0.summary.contains("Package.swift declares macOS 14.5") })
+        #expect(report.findings.contains { $0.summary.contains("Package.swift declares macOS 26.4") })
     }
 
     @Test("R10 — a version constant below the floor is still caught")
     func manifestConstantBelowFloor() throws {
         let report = try Fixture.clientServer(
-            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"14.0\")", with: ".macOS(.v12)") },
+            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"26.0\")", with: ".macOS(.v12)") },
             shape: .clientServer
         )
         #expect(report.findings.contains { $0.summary.contains("macOS 12.0, below the FOSUtilities floor") })
@@ -582,7 +582,7 @@ struct DoctorStructureRuleTests {
     @Test("R10 — a manifest this reader cannot follow is a warning, not silence")
     func unreadableManifestPlatforms() throws {
         let report = try Fixture.clientServer(
-            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"14.0\")", with: ".macOS(someConstant)") },
+            mutatingManifest: { $0.replacingOccurrences(of: ".macOS(\"26.0\")", with: ".macOS(someConstant)") },
             shape: .clientServer
         )
         let finding = try #require(report.findings.first { $0.summary.contains("could not read") })

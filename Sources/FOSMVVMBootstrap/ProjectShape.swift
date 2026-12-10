@@ -25,7 +25,7 @@ public enum ProjectShape: String, Codable, CaseIterable, Sendable {
 /// Platforms a generated project may declare.
 ///
 /// `CodingKeyRepresentable` makes `[TargetPlatform: String]` encode and
-/// decode as a JSON *object* (`{ "macOS": "14.0" }`). Without it,
+/// decode as a JSON *object* (`{ "macOS": "26.0" }`). Without it,
 /// Foundation codes enum-keyed dictionaries as an array of alternating
 /// pairs and the config-file decode fails. For a String-raw enum the
 /// stdlib synthesizes the conformance — no custom Codable glue.

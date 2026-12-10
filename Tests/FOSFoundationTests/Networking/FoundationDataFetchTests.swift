@@ -55,7 +55,7 @@ struct FoundationDataFetchTests {
         #expect(result2 == testData)
     }
 
-    @Test func fetchCustomError() async throws {
+    @Test func fetchCustomError() async {
         let session = mockSession(TestError.stub())
         let dataFetch = DataFetch(urlSession: session)
 
@@ -88,7 +88,7 @@ struct FoundationDataFetchTests {
         #expect(result2 == testResponse)
     }
 
-    @Test func postCustomError() async throws {
+    @Test func postCustomError() async {
         let session = mockSession(TestError.stub())
         let dataFetch = DataFetch(urlSession: session)
 
@@ -122,7 +122,7 @@ struct FoundationDataFetchTests {
         #expect(result2 == testResponse)
     }
 
-    @Test func deleteCustomError() async throws {
+    @Test func deleteCustomError() async {
         let session = mockSession(TestError.stub())
         let dataFetch = DataFetch(urlSession: session)
 

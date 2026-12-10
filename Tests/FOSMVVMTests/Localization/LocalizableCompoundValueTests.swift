@@ -157,7 +157,7 @@ struct LocalizableCompoundValueTests: LocalizableTestCase {
         #expect(try decoded.localizedString == "Test.Bonnet")
     }
 
-    @Test func localizable_localizedString_pending() throws {
+    @Test func localizable_localizedString_pending() {
         let str = LocalizableString.localized(key: "test")
         let compVal = LocalizableCompoundValue(pieces: [str])
 

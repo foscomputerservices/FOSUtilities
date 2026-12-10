@@ -170,7 +170,7 @@ public struct MyViewModel: RequestableViewModel {
 
 ### Platform Constraints
 
-- Swift 6.1+ required (tools version 6.1 for package traits; `swiftLanguageModes: [.v6]`)
+- Swift 6.3+ required (tools version 6.3, the Swift that Xcode 26.6 ships; `swiftLanguageModes: [.v6]`)
 - `FOSMVVMVapor` / `FOSTestingVapor`: macOS/Linux only
 - `FOSReporting`: Apple platforms only (iOS, macOS, visionOS, watchOS)
 - `FOSMacros`: macOS/Linux/Windows only (macro compilation)

@@ -2900,10 +2900,10 @@ func resolveSDKVersionsForCheck() throws -> [(platform: String, version: String?
 /// for a consumer sitting on it, which is not a version-skew annoyance but a hard build
 /// break (measured: SDK 27's `@ContentBuilder`, absent below 27, on an API years old).
 ///
-/// Stated because some consumers cannot move: Xcode past this point requires a newer macOS
-/// than their toolchain allows. Raising it is a deliberate act with a CHANGELOG line, never
-/// a side effect of whichever machine last ran this script.
-let declaredSDKFloor = SemVer(26, 3)
+/// The SDKs of Xcode 26.6, the last Xcode 26 and the floor the README states. Raising it is
+/// a deliberate act with a CHANGELOG line, never a side effect of whichever machine last
+/// ran this script.
+let declaredSDKFloor = SemVer(26, 5)
 
 /// The highest SDK the checked-in tree is permitted to have been swept at.
 ///
@@ -2911,16 +2911,10 @@ let declaredSDKFloor = SemVer(26, 3)
 /// package PROMISES; this is what the tree has actually been VERIFIED at. Ideally they are
 /// equal — sweep at the floor and the promise is self-evidently kept.
 ///
-/// They are not equal today: the tree is stamped 26.5 and the floor is 26.3, so the promise
-/// rests on inspection rather than on a sweep (the tree's highest availability floor is iOS
-/// 26.0 and its attribute vocabulary is entirely pre-26, so nothing in it should need 26.5).
-/// That gap is recorded in `docs/deferrals.md` and closes when someone with a floor
-/// toolchain regenerates and lowers this constant to match.
+/// They are equal today: the tree is stamped 26.5 and the floor is 26.5.
 ///
-/// Keeping the two separate is what lets the gate be useful in the meantime: a stamp above
-/// THIS number is new drift and fails, while the known 26.5/26.3 gap warns. Collapsing them
-/// would either block every build on a condition nobody can currently fix, or wave through
-/// the next sweep-above-the-floor exactly as the original skip did.
+/// They stay two constants because a floor can be raised or lowered without a sweep: a
+/// stamp above THIS number is new drift and fails, while a stamp between the two warns.
 let verifiedSweepCeiling = SemVer(26, 5)
 
 /// The outcome of comparing the checked-in stamp against the declared floor, and against
@@ -3039,7 +3033,7 @@ func stampComparison(packageRoot: URL) throws -> StampVerdict {
             + "floor (\(declaredSDKFloor.display)) on: "
             + "\(aboveFloor.sorted().joined(separator: ", "))")
         print("  Believed-compatible, not verified. Closes when a floor toolchain")
-        print("  regenerates and lowers verifiedSweepCeiling to match. See docs/deferrals.md.")
+        print("  regenerates and lowers verifiedSweepCeiling to match.")
     }
 
     if !aboveCeiling.isEmpty {

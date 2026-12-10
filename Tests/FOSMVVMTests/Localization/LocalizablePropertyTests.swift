@@ -78,7 +78,7 @@ struct LocalizablePropertyTests: LocalizableTestCase {
         #expect(try vm.aLocalizedCompoundSep.localizedString == "Piece #1*Piece #2")
     }
 
-    @Test func localizedPropertyWrapperKeyMissing() throws {
+    @Test func localizedPropertyWrapperKeyMissing() {
         // Unable to retrieve the current ViewModel for property name lookup
         let wrapper = _LocalizedProperty<TestViewModel, LocalizableString>(
             parentKey: "missing"
@@ -91,7 +91,7 @@ struct LocalizablePropertyTests: LocalizableTestCase {
 
     // MARK: - Error Path Tests
 
-    @Test func encode_withPlainEncoder_throwsLocalizationStoreMissing() throws {
+    @Test func encode_withPlainEncoder_throwsLocalizationStoreMissing() {
         // Using plain JSONEncoder without localization configuration should throw
         let locString = LocalizableString.localized(key: "TestViewModel.aLocalizedString")
 
@@ -100,7 +100,7 @@ struct LocalizablePropertyTests: LocalizableTestCase {
         }
     }
 
-    @Test func encode_localizableDate_withPlainEncoder_throwsLocalizationStoreMissing() throws {
+    @Test func encode_localizableDate_withPlainEncoder_throwsLocalizationStoreMissing() {
         let locDate = LocalizableDate(value: Date())
 
         #expect(throws: LocalizerError.self) {
@@ -108,7 +108,7 @@ struct LocalizablePropertyTests: LocalizableTestCase {
         }
     }
 
-    @Test func encode_localizableInt_withPlainEncoder_throwsLocalizationStoreMissing() throws {
+    @Test func encode_localizableInt_withPlainEncoder_throwsLocalizationStoreMissing() {
         let locInt = LocalizableInt(value: 42)
 
         #expect(throws: LocalizerError.self) {

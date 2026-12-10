@@ -28,16 +28,16 @@ public enum FOSPlatformFloor {
     public static let pinnedFOSVersion = Release.version
 
     public static let floors: [TargetPlatform: String] = [
-        .iOS: "17.0",
-        .macOS: "14.0",
-        .macCatalyst: "17.0",
-        .tvOS: "17.0",
-        .watchOS: "10.0",
-        .visionOS: "1.0"
+        .iOS: "26.0",
+        .macOS: "26.0",
+        .macCatalyst: "26.0",
+        .tvOS: "26.0",
+        .watchOS: "26.0",
+        .visionOS: "26.0"
     ]
 
     /// Rejects any target below the pinned FOSUtilities minimum:
-    /// `try FOSPlatformFloor.validate(platforms: [.macOS: "14.0"])`.
+    /// `try FOSPlatformFloor.validate(platforms: [.macOS: "26.0"])`.
     ///
     /// Throws `BootstrapConfigError.belowFOSFloor` when a target's asked-for
     /// version is under its floor, or `.platformUnsupportedByFOS` for a

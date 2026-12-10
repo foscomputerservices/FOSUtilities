@@ -22,7 +22,7 @@ import Foundation
 public struct BootstrapConfig: Codable, Sendable {
     public let projectName: String
     public let shape: ProjectShape
-    /// Platform → minimum version string ("14.0"). Must be at or above the
+    /// Platform → minimum version string ("26.0"). Must be at or above the
     /// pinned FOSUtilities floor — `validate()` enforces this.
     public let platforms: [TargetPlatform: String]
     public let licenseHeader: String?

@@ -153,7 +153,7 @@ public enum TokenSet {
         }
     }
 
-    /// `.iOS("17.0"),\n        .macOS("14.0")` — string-literal platform
+    /// `.iOS("26.0"),\n        .macOS("26.0")` — string-literal platform
     /// form (valid PackageDescription), deterministic ordering.
     static func platformsLine(_ platforms: [TargetPlatform: String]) -> String {
         platforms

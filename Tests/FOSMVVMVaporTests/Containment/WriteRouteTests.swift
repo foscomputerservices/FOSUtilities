@@ -956,7 +956,7 @@ struct WriteRouteBootTests {
     }
 
     /// A ReplaceRequest that misses the write constraints fails fast rather than registering GET-only.
-    @Test func replaceConformerAtReadDoorFailsFast() async throws {
+    @Test func replaceConformerAtReadDoorFailsFast() async {
         await #expect(throws: ContainmentError.self) {
             try await withFluentTestApp { app in
                 try app.register(request: EchoReplaceRequest.self, app: app)
@@ -966,7 +966,7 @@ struct WriteRouteBootTests {
 
     /// A write-protocol conformer that misses the write constraints falls through to the read door
     /// and fails fast rather than registering GET-only.
-    @Test func writeConformerAtReadDoorFailsFast() async throws {
+    @Test func writeConformerAtReadDoorFailsFast() async {
         await #expect(throws: ContainmentError.self) {
             try await withFluentTestApp { app in
                 try app.register(request: SelfRefreshUpdateRequest.self, app: app)
@@ -976,7 +976,7 @@ struct WriteRouteBootTests {
 
     /// Candidate scope validation: a `.query`-rooted candidate whose query is not ScopedQuery
     /// fails fast at boot.
-    @Test func candidateRequestScopeWithoutScopedQueryFailsFast() async throws {
+    @Test func candidateRequestScopeWithoutScopedQueryFailsFast() async {
         await #expect(throws: ContainmentError.self) {
             try await withFluentTestApp { app in
                 try configureWriteContainers(app)
@@ -987,7 +987,7 @@ struct WriteRouteBootTests {
 
     /// Candidate scope validation: a candidate within `.application` with no registered application scope
     /// fails fast at boot.
-    @Test func candidateApplicationScopeWithoutRegistrationFailsFast() async throws {
+    @Test func candidateApplicationScopeWithoutRegistrationFailsFast() async {
         await #expect(throws: ContainmentError.self) {
             try await withFluentTestApp { app in
                 try configureWriteContainers(app)
@@ -998,7 +998,7 @@ struct WriteRouteBootTests {
 
     /// A creation plan within `.subject` is refused on the write registration path too — a
     /// create names the container it creates into.
-    @Test func subjectScopedCreateCandidatesFailFast() async throws {
+    @Test func subjectScopedCreateCandidatesFailFast() async {
         await #expect(throws: ContainmentError.self) {
             try await withFluentTestApp { app in
                 try configureWriteContainers(app)
@@ -1008,7 +1008,7 @@ struct WriteRouteBootTests {
     }
 
     /// A computed `candidates` mints fresh declaration tokens — the token-stability lint rejects it.
-    @Test func computedCandidatesFailsFast() async throws {
+    @Test func computedCandidatesFailsFast() async {
         await #expect(throws: ContainmentError.self) {
             try await withFluentTestApp { app in
                 try configureWriteContainers(app)
@@ -1018,7 +1018,7 @@ struct WriteRouteBootTests {
     }
 
     /// The read-plan token lint: a `loadingPlans` block minting its plans inline fails fast too.
-    @Test func inlineLoadingPlansFailsFast() async throws {
+    @Test func inlineLoadingPlansFailsFast() async {
         await #expect(throws: ContainmentError.self) {
             try await withFluentTestApp { app in
                 try configureWriteContainers(app)

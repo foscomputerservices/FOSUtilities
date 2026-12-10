@@ -209,7 +209,7 @@ struct LocalizableDateTests: LocalizableTestCase {
         #expect(encoded.localizationStatus == .localized)
     }
 
-    @Test func localizedString_throwsWhenPending() throws {
+    @Test func localizedString_throwsWhenPending() {
         let locDate = LocalizableDate(value: testDate)
 
         #expect(throws: LocalizerError.self) {
