@@ -1,6 +1,6 @@
 ---
-status: open
-last_updated: 2026-12-08
+status: closed
+last_updated: 2026-12-10
 origin: fosline session's questions on a Linux service at TLS 1.3 (2026-12-08); David ruled choice A the same day
 ---
 
@@ -55,4 +55,5 @@ Done means: `Package.swift` requires swift-crypto from 5.1.2 and APNSwift from 8
 - 2026-12-08: On David's word, tools version 6.1 to 6.2 and the floors spelled `.v26`; `ReleaseConsistencyTests.floorsMatchThisPackagesPlatforms` is back to the constant spelling. `Package.resolved` no longer lists APNSwift, as on `main` (it is pinned only when the trait is on). Rebuilt with `APNs` off and on; 113 bootstrap tests and the push tests pass. Not verified: that Xcode 26.3's toolchain accepts tools version 6.2; the `floor_build` leg will show it.
 - 2026-12-08: David ruled to drop Xcode 26.3 and keep the last Xcode 26. Tools version 6.3, the Swift that Xcode 26.6 ships (6.3.3 by the Swift 6.3.3 announcement; not measured on a runner). README floor is Xcode 26.6; `declaredSDKFloor` in `scripts/localizable-overload-sweep.swift` is 26.5, equal to the tree's stamp; the `floor_build` CI leg is removed, because every pinned leg already builds at Xcode 26.6; the deferral "The generated overloads have never been swept at the declared SDK floor" is removed from `docs/deferrals.md`, the floor having moved to where the tree was swept.
 - 2026-12-08: The `appStoreReceiptURL` warning has its own work item: `planning/stream/chore-bundle-receipt-url-deprecation.md`.
-
+- 2026-12-08: Opened as PR #180. The first full CI run (on `9617813`) failed two ways. The demo-app generation step in `.github/workflows/ci.yml` still asked for macOS 14.0 and iOS 17.0; it now asks for 26.0. `Format and lint` failed on SwiftFormat 0.64.8, which flags `throws` on test functions that never throw; 26 functions in 11 test files lost the keyword in a `style:` commit (`a22a1be`).
+- 2026-12-10: CI run 48512334601 on `a22a1be` is green on all 26 legs. That run verifies what was open above: Linux tests and the release build pass on Swift 6.4.0 with swift-crypto 5.x, and the macOS package tests pass on Xcode 26.6 at tools version 6.3. Still not verified: the advisory itself (affected range, fixed version). Closed.
