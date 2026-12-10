@@ -25,7 +25,6 @@
 #if canImport(SwiftUI)
 import SwiftUI
 
-@available(visionOS 26.0, *)
 @available(iOS, unavailable)
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
@@ -48,7 +47,6 @@ public extension Window {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(visionOS 26.0, *)
     @available(iOS, unavailable)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)

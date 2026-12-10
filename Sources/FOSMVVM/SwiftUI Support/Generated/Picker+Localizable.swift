@@ -44,7 +44,6 @@ public extension Picker where Label == SwiftUI.Label<Text, Image>, SelectionValu
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated init<C>(_ localizable: some Localizable, defaultValue: String? = nil, systemImage: String, sources: C, selection: KeyPath<C.Element, Binding<SelectionValue>>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) where C: RandomAccessCollection, C.Element == Binding<SelectionValue> {
         self.init(localizable.defaultedLocalizedString(defaultValue: defaultValue), systemImage: systemImage, sources: sources, selection: selection, content: content, currentValueLabel: currentValueLabel)
     }
@@ -63,7 +62,6 @@ public extension Picker where Label == SwiftUI.Label<Text, Image>, SelectionValu
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated init(_ localizable: some Localizable, defaultValue: String? = nil, systemImage: String, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) {
         self.init(localizable.defaultedLocalizedString(defaultValue: defaultValue), systemImage: systemImage, selection: selection, content: content, currentValueLabel: currentValueLabel)
     }
@@ -82,7 +80,6 @@ public extension Picker where Label == SwiftUI.Label<Text, Image>, SelectionValu
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated init<C>(_ localizable: some Localizable, defaultValue: String? = nil, image: ImageResource, sources: C, selection: KeyPath<C.Element, Binding<SelectionValue>>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) where C: RandomAccessCollection, C.Element == Binding<SelectionValue> {
         self.init(localizable.defaultedLocalizedString(defaultValue: defaultValue), image: image, sources: sources, selection: selection, content: content, currentValueLabel: currentValueLabel)
     }
@@ -101,7 +98,6 @@ public extension Picker where Label == SwiftUI.Label<Text, Image>, SelectionValu
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated init(_ localizable: some Localizable, defaultValue: String? = nil, image: ImageResource, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) {
         self.init(localizable.defaultedLocalizedString(defaultValue: defaultValue), image: image, selection: selection, content: content, currentValueLabel: currentValueLabel)
     }
@@ -122,7 +118,6 @@ public extension Picker where Label == Text, SelectionValue: Hashable, Content: 
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated init<C>(_ localizable: some Localizable, defaultValue: String? = nil, sources: C, selection: KeyPath<C.Element, Binding<SelectionValue>>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) where C: RandomAccessCollection {
         self.init(localizable.defaultedLocalizedString(defaultValue: defaultValue), sources: sources, selection: selection, content: content, currentValueLabel: currentValueLabel)
     }
@@ -141,7 +136,6 @@ public extension Picker where Label == Text, SelectionValue: Hashable, Content: 
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated init(_ localizable: some Localizable, defaultValue: String? = nil, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) {
         self.init(localizable.defaultedLocalizedString(defaultValue: defaultValue), selection: selection, content: content, currentValueLabel: currentValueLabel)
     }

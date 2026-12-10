@@ -567,9 +567,9 @@ struct ToolbarOverflowProbe: View {
 /// instead. A tab bar reaches the accessibility tree later than the views on screen, which is what
 /// the tab tests are really about.
 ///
-/// Floors match `TabContent.uiTestingIdentifier`: iOS 27, where Apple starts putting an
-/// identifier on a tab bar item, and macOS and visionOS at their own floors.
-@available(iOS 27.0, macOS 15.0, visionOS 2.0, *)
+/// Availability matches `TabContent.uiTestingIdentifier`: iOS 27, where Apple starts
+/// putting an identifier on a tab bar item; every other platform at the package floor.
+@available(iOS 27.0, *)
 struct ProbeTabs: View {
     var body: some View {
         TabView {
@@ -873,14 +873,10 @@ struct CapsuleFieldRow: View {
     }
 }
 
-/// `glassEffect()` where the platform has it; the pre-26 fallback the measured design uses.
+/// The `glassEffect()` capsule the measured design uses.
 struct GlassCapsule: ViewModifier {
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, macOS 26.0, visionOS 26.0, *) {
-            content.glassEffect()
-        } else {
-            content.background(Color.white, in: Capsule())
-        }
+        content.glassEffect()
     }
 }
 
@@ -1117,7 +1113,7 @@ struct UITestingProbeApp: App {
                     // with the change of root; this scene holds the root fixed so the two
                     // can be measured apart.
                     ToolbarProbe()
-                } else if #available(iOS 27.0, macOS 15.0, visionOS 2.0, *) {
+                } else if #available(iOS 27.0, *) {
                     ProbeTabs()
                 } else {
                     ToolbarProbe()

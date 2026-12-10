@@ -57,4 +57,26 @@ struct ReleaseConsistencyTests {
             )
         }
     }
+
+    /// The overload generator drops an availability annotation at or below its
+    /// own floor table, so that table must agree with the scaffolder's floors
+    /// (which the test above holds to `Package.swift`).
+    @Test func overloadGeneratorFloorsMatchThisPackagesPlatforms() throws {
+        let generator = try String(
+            contentsOf: repoRoot.appendingPathComponent("scripts/localizable-overload-sweep.swift"),
+            encoding: .utf8
+        )
+        let platformNames: [TargetPlatform: String] = [
+            .iOS: "iOS", .macOS: "macOS", .macCatalyst: "macCatalyst",
+            .tvOS: "tvOS", .watchOS: "watchOS", .visionOS: "visionOS"
+        ]
+        for (platform, generatorName) in platformNames {
+            let floor = try #require(FOSPlatformFloor.floors[platform], "floors table is missing \(generatorName)")
+            let major = floor.split(separator: ".").first.map(String.init) ?? floor
+            #expect(
+                generator.contains("case .\(generatorName): SemVer(\(major))\n"),
+                "floors[\(generatorName)] = \(floor) has no matching `case .\(generatorName): SemVer(\(major))` in the overload generator's floor table"
+            )
+        }
+    }
 }

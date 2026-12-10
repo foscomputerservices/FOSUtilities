@@ -19,19 +19,19 @@ import SwiftUI
 
 // swiftformat:disable docComments
 // The wildcard in an @available list claims every UNLISTED platform at the
-// package floor — TabContent itself is tvOS 18 / watchOS 11 / visionOS 2, so
-// omitting those platforms is a floor-level lie that only an honest
-// device-platform compile exposes.
+// package floor. That is honest only while the floor (OS 26) is at or above
+// TabContent's own introduction (macOS 15, tvOS 18, watchOS 11, visionOS 2);
+// a floor below those would need them listed.
 //
-// iOS alone is raised above TabContent's own floor. Apple's
+// iOS alone is raised above the floor. Apple's
 // TabContent.accessibilityIdentifier is declared from iOS 18 but reaches the
-// tab bar item only from iOS 27; macOS and tvOS tag the tab at their declared
-// floors. Measured one platform at a time — the matrix is in
+// tab bar item only from iOS 27; macOS and tvOS tag the tab from their own
+// introductions. Measured one platform at a time — the matrix is in
 // Tools/UITestingProbe/README.md. Declaring what Apple declares would compile
 // on the broken runtime and silently do nothing, which is the failure mode the
 // customer reported, so availability is the compile-time gate for iOS only.
 // swiftformat:enable docComments
-@available(iOS 27.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
+@available(iOS 27.0, *)
 public extension TabContent {
     /// Tags the tab so that an XCUITest can find it
     ///

@@ -27,7 +27,6 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-@available(iOS 18.0, *)
 @available(macOS, unavailable)
 @available(macCatalyst, unavailable)
 @available(tvOS, unavailable)
@@ -52,7 +51,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -69,7 +67,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -86,7 +83,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -103,7 +99,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -120,7 +115,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -137,7 +131,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -154,7 +147,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -171,7 +163,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -188,7 +179,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -205,7 +195,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -222,7 +211,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
@@ -239,7 +227,6 @@ public extension DocumentLaunchView {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, *)
     @available(macOS, unavailable)
     @available(macCatalyst, unavailable)
     @available(tvOS, unavailable)
