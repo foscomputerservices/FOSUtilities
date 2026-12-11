@@ -1,6 +1,6 @@
 ---
-status: open
-last_updated: 2026-12-10
+status: closed
+last_updated: 2026-12-11
 origin: left outside David's ruling when the platform floor moved to OS 26 (PR #180, released 0.23.0); David ruled to open this item on 2026-12-10
 ---
 
@@ -46,3 +46,4 @@ Done means: the generator's floors are 26 on every platform, the generated overl
 - 2026-12-10: Measured what the floor change does to the generated tree, in two scratch copies at this Mac's SDK 27.2, one with the old table and one with the new. Sixteen generated files differ, and only by availability lines: 85 annotations removed, and two `@available(iOS 27.0, macOS 15.0, *)` shortened to `@available(iOS 27.0, *)`. `SweepCoverage.md` and every other line are the same.
 - 2026-12-10: Blocked: the generated overloads are NOT regenerated. The tree is stamped at SDK 26.5 and must be swept at 26.5; this Mac has Xcode 27.2 only (all five SDKs at 27.2). Until the tree is regenerated at 26.5 this branch fails the staleness gate in CI, which regenerates at Xcode 26.6 and compares byte for byte. It must not be pushed as it stands.
 - 2026-12-10: David has no Xcode 26 and ruled to regenerate on GitHub's runner. A temporary workflow on the pushed work branch ran the generator on `macos-26` with Xcode 26.6 (run 48634519255; all five SDKs reported 26.5) and uploaded the result as a patch. The patch touches 16 generated files and removes 85 lines, each a version annotation naming only versions at or below 26.0; it adds none. That equals the measurement made here at SDK 27.2. Applied as produced; the temporary workflow is deleted. No version annotation remains under `Generated/`. Verified here after applying: SwiftFormat and SwiftLint clean, the package builds on macOS 27.2. Not verified until CI: the staleness gate's byte comparison, the device-platform builds, the probe app.
+- 2026-12-11: PR #185 merged. CI run 48654493936 passed on every leg, the staleness gate, the device-platform builds and the probe app among them; no leg failed, and the three legs GitHub cancelled for want of a macOS runner passed when restarted. The pushed work branch that carried the temporary workflow is deleted. Closed.
