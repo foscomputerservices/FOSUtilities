@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Availability annotations at or below the OS 26 floor are removed** from the generated SwiftUI `Localizable` overloads and from `TabContent.uiTestingIdentifier(_:)`. Nothing changes for a project at the floor; `uiTestingIdentifier` on a tab still requires iOS 27.
+
 ## [0.23.0] - 2026-12-10
 
 ### Upgrading

@@ -61,7 +61,6 @@ public extension ModifiedContent where Modifier == AccessibilityAttachmentModifi
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated func accessibilityHint(_ localizable: some Localizable, defaultValue: String? = nil, isEnabled: Bool) -> ModifiedContent<Content, Modifier> {
         accessibilityHint(localizable.defaultedLocalizedString(defaultValue: defaultValue), isEnabled: isEnabled)
     }
@@ -80,7 +79,6 @@ public extension ModifiedContent where Modifier == AccessibilityAttachmentModifi
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated func accessibilityLabel(_ localizable: some Localizable, defaultValue: String? = nil, isEnabled: Bool) -> ModifiedContent<Content, Modifier> {
         accessibilityLabel(localizable.defaultedLocalizedString(defaultValue: defaultValue), isEnabled: isEnabled)
     }
@@ -99,7 +97,6 @@ public extension ModifiedContent where Modifier == AccessibilityAttachmentModifi
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     nonisolated func accessibilityValue(_ localizable: some Localizable, defaultValue: String? = nil, isEnabled: Bool) -> ModifiedContent<Content, Modifier> {
         accessibilityValue(localizable.defaultedLocalizedString(defaultValue: defaultValue), isEnabled: isEnabled)
     }
@@ -128,7 +125,6 @@ public extension ModifiedContent where Modifier == AccessibilityAttachmentModifi
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultDescription: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     nonisolated func accessibilityDragPoint(_ point: UnitPoint, description localizable: some Localizable, defaultDescription: String? = nil, isEnabled: Bool) -> ModifiedContent<Content, Modifier> {
@@ -155,7 +151,6 @@ public extension ModifiedContent where Modifier == AccessibilityAttachmentModifi
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultDescription: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     nonisolated func accessibilityDropPoint(_ point: UnitPoint, description localizable: some Localizable, defaultDescription: String? = nil, isEnabled: Bool) -> ModifiedContent<Content, Modifier> {
@@ -181,7 +176,6 @@ public extension ModifiedContent where Modifier == AccessibilityAttachmentModifi
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
     nonisolated func accessibilityScrollStatus(_ localizable: some Localizable, defaultValue: String? = nil, isEnabled: Bool = true) -> ModifiedContent<Content, Modifier> {
         accessibilityScrollStatus(Text(verbatim: localizable.defaultedLocalizedString(defaultValue: defaultValue)), isEnabled: isEnabled)
     }

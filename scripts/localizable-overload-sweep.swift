@@ -734,17 +734,18 @@ enum AvailabilityDomain: String, CaseIterable {
         }
     }
 
-    /// The deployment floor from `Package.swift`. This is the single source of
-    /// the floors — an `introduced` at or below the floor is redundant (the
-    /// package already requires it) and is dropped from the emitted annotation.
+    /// The deployment floor, equal to `Package.swift`'s `platforms`
+    /// (`ReleaseConsistencyTests` holds the two together). An `introduced` at or
+    /// below the floor is redundant (the package already requires it) and is
+    /// dropped from the emitted annotation.
     var floor: SemVer {
         switch self {
-        case .iOS: SemVer(17)
-        case .macOS: SemVer(14)
-        case .macCatalyst: SemVer(17)
-        case .tvOS: SemVer(17)
-        case .watchOS: SemVer(10)
-        case .visionOS: SemVer(1)
+        case .iOS: SemVer(26)
+        case .macOS: SemVer(26)
+        case .macCatalyst: SemVer(26)
+        case .tvOS: SemVer(26)
+        case .watchOS: SemVer(26)
+        case .visionOS: SemVer(26)
         }
     }
 

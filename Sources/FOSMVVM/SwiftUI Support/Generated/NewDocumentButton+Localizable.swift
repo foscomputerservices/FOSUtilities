@@ -27,7 +27,6 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
 public extension NewDocumentButton where Label == Text {
@@ -49,7 +48,6 @@ public extension NewDocumentButton where Label == Text {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     init(_ localizable: some Localizable, defaultValue: String? = nil, contentType: UTType, prepareDocumentURL: @escaping () async throws -> URL? = { nil }) {
@@ -63,7 +61,6 @@ public extension NewDocumentButton where Label == Text {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     init(_ localizable: some Localizable, defaultValue: String? = nil, contentType: UTType? = nil) {
@@ -77,7 +74,6 @@ public extension NewDocumentButton where Label == Text {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     init<D>(_ localizable: some Localizable, defaultValue: String? = nil, for documentType: D.Type = D.self, contentType: UTType? = nil, prepareDocument: @escaping () async throws -> D? = { nil }) where D: ReferenceFileDocument {
@@ -91,7 +87,6 @@ public extension NewDocumentButton where Label == Text {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     init<D>(_ localizable: some Localizable, defaultValue: String? = nil, for documentType: D.Type = D.self, contentType: UTType? = nil, prepareDocument: @escaping () async throws -> D? = { nil }) where D: FileDocument {

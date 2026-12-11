@@ -25,7 +25,6 @@
 #if canImport(SwiftUI)
 import SwiftUI
 
-@available(iOS 26.0, macOS 26.0, watchOS 26.0, visionOS 26.0, *)
 @available(tvOS, unavailable)
 public extension SliderTick where V: BinaryFloatingPoint {
     #if os(iOS) || os(macOS) || os(watchOS) || os(visionOS)
@@ -46,7 +45,6 @@ public extension SliderTick where V: BinaryFloatingPoint {
     /// - Parameters:
     ///   - localizable: The ``Localizable`` to display.
     ///   - defaultValue: Fallback text used if localization did not complete.
-    @available(iOS 26.0, macOS 26.0, watchOS 26.0, visionOS 26.0, *)
     @available(tvOS, unavailable)
     init(_ localizable: some Localizable, defaultValue: String? = nil, _ value: V) {
         self.init(localizable.defaultedLocalizedString(defaultValue: defaultValue), value)
