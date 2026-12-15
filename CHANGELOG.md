@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`PKCS12ClientIdentity`** (FOSNetworkSecurity, Apple platforms): a `ClientIdentityProvider` made from the contents of a PKCS#12 file and its passphrase, for apps that carry their client certificate in their bundle. `PKCS12ClientIdentity(pkcs12:passphrase:)` imports the identity in memory, so nothing is added to the keychain, and throws `PKCS12ClientIdentity.ImportError` for a wrong passphrase, unreadable data, or a file without a private key. The file's intermediate certificates are presented with the identity.
+- **API catalog: FOSNetworkSecurity** now has its own catalog file (server pinning, mutual-TLS sessions, the PKCS#12 identity) and reach-for index lines.
+
 ### Changed
 
 - **Availability annotations at or below the OS 26 floor are removed** from the generated SwiftUI `Localizable` overloads and from `TabContent.uiTestingIdentifier(_:)`. Nothing changes for a project at the floor; `uiTestingIdentifier` on a tab still requires iOS 27.

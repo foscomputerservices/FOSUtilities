@@ -55,7 +55,8 @@ let moduleToCatalog: [String: String] = [
     "FOSTesting": "FOSTesting.md",
     "FOSTestingUI": "FOSTesting.md",
     "FOSTestingVapor": "FOSTesting.md",
-    "FOSReporting": "FOSReporting.md"
+    "FOSReporting": "FOSReporting.md",
+    "FOSNetworkSecurity": "FOSNetworkSecurity.md"
 ]
 
 /// Top-level declarations that require a catalog entry (or a catalogued parent).
