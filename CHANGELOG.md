@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-15
+
 ### Added
 
 - **`PKCS12ClientIdentity`** (FOSNetworkSecurity, Apple platforms): a `ClientIdentityProvider` made from the contents of a PKCS#12 file and its passphrase, for apps that carry their client certificate in their bundle. `PKCS12ClientIdentity(pkcs12:passphrase:)` imports the identity in memory, so nothing is added to the keychain, and throws `PKCS12ClientIdentity.ImportError` for a wrong passphrase, unreadable data, or a file without a private key. The file's intermediate certificates are presented with the identity.
